@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>sending</title>
+<script>
+// Temporary helper: hands the reposted image to the Meta Business Suite tab that opened it. Remove after posting.
+(async () => {
+  if (!window.opener) { document.body.textContent = "no opener"; return; }
+  const buf = await (await fetch("ALA-post-01.jpg", { cache: "no-store" })).arrayBuffer();
+  window.opener.postMessage({ claudePost1: true, name: "ALA-post-01.jpg", buf }, "https://business.facebook.com");
+  document.body.textContent = "sent";
+  setTimeout(() => window.close(), 1500);
+})();
+</script>
