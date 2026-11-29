@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://adamsluxauto.com/</loc></url>
-  <url><loc>https://adamsluxauto.com/reviews/</loc></url>
-  <url><loc>https://adamsluxauto.com/privacy/</loc></url>
-  <url><loc>https://adamsluxauto.com/car/330e/</loc></url>
-  <url><loc>https://adamsluxauto.com/car/c43/</loc></url>
-  <url><loc>https://adamsluxauto.com/car/eqb300/</loc></url>
-  <url><loc>https://adamsluxauto.com/car/glb35/</loc></url>
-  <url><loc>https://adamsluxauto.com/car/polestar2/</loc></url>
+  <url><loc>https://adamsluxauto.com/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car-rental/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car-rental/san-jose/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car-rental/san-francisco/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car-rental/oakland/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car-rental/palo-alto/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car-rental/sfo/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car-rental/sjc/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car-rental/oak/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car/glb35/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car/c43/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car/polestar2/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car/eqb300/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/car/330e/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/faq/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/reviews/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://adamsluxauto.com/privacy/</loc><lastmod>2026-11-28</lastmod></url>
 </urlset>

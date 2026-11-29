@@ -1,0 +1,29 @@
+/* Static SEO pages (locations, FAQ, car pages). Matches the site's dark/violet look. */
+:root{--ink:#08070b;--cabin:#110f16;--line:#2b2634;--text:#eeecf2;--mute:#a39dad;--ambient:#b45cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.65 "Manrope",system-ui,sans-serif}
+a{color:#c9a4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.2rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(8,7,11,.92);backdrop-filter:blur(8px);z-index:5}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--text);font:400 .95rem "Michroma",sans-serif;letter-spacing:.08em}
+.brand small{display:block;font-size:.55rem;color:var(--mute);letter-spacing:.22em}
+.top nav{display:flex;align-items:center;gap:1.1rem;font-size:.9rem;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:var(--mute)}
+.btn{display:inline-block;background:var(--ambient);color:#fff!important;padding:.55rem 1rem;border-radius:999px;text-decoration:none;font-weight:700}
+.btn.big{padding:.85rem 1.6rem;font-size:1.05rem}
+main{max-width:860px;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+h1{font:400 clamp(1.5rem,4.5vw,2.3rem)/1.2 "Michroma",sans-serif;margin:.4rem 0 1rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .6rem}
+h3{font-size:1.02rem;margin:1.3rem 0 .2rem}
+.lead{font-size:1.15rem;color:#d9d5e2}
+.crumb,.note{color:var(--mute);font-size:.88rem}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;width:11rem}
+.facts{padding-left:1.1rem}.facts li{margin:.35rem 0}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.car{display:block;text-decoration:none;color:var(--text);background:var(--cabin);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.car img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.car div{padding:.7rem .9rem}.car h3{margin:0 0 .2rem;font-size:1rem}.car p{margin:.1rem 0;color:var(--mute);font-size:.85rem}.car .pr{color:var(--text)}
+.loc{padding-left:1.1rem}.loc li{margin:.4rem 0}
+footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;max-width:860px;margin:0 auto;padding:2rem 1.2rem;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
+footer b{display:block;color:var(--text);margin-bottom:.4rem}footer a{display:block;margin:.2rem 0;text-decoration:none}
