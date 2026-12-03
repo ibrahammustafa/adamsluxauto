@@ -15,12 +15,21 @@
     },
     {
       id: "c43", year: 2026, make: "Mercedes-AMG", model: "C 43 AMG 4MATIC", short: "C43",
-      tag: "Newest in the fleet", price: 400, drive: "AWD", type: "Sedan", fuel: "gas", minAge: 25,
+      tag: "Newest in the fleet", price: 300, drive: "AWD", type: "Sedan", fuel: "gas", minAge: 21,
       tagline: "F1-derived electric turbo, 4MATIC grip and a cabin that glows.",
       specs: [["Engine", "2.0L turbo I4, electric turbocharger"], ["Drive", "AWD (4MATIC)"], ["Gearbox", "9-speed MCT"], ["Seats", "5"]],
       highlights: ["Electric exhaust-gas turbo for instant response", "64-color ambient lighting", "AMG sport seats with red belts"],
       hero: hero("c43"),
       gallery: [img("c43-9"), img("c43-12"), img("c43-7"), img("c43-10"), img("c43-11")]
+    },
+    {
+      id: "c300", year: 2026, make: "Mercedes-Benz", model: "C 300", short: "C300",
+      tag: "New · Rear-wheel drive", price: 200, drive: "RWD", type: "Sedan", fuel: "gas", minAge: 21,
+      tagline: "The 2026 C-Class: turbocharged, quiet and finished in a screen-lit cabin.",
+      specs: [["Engine", "2.0L turbo I4 with mild-hybrid assist"], ["Drive", "RWD"], ["Gearbox", "9-speed automatic"], ["Seats", "5"]],
+      highlights: ["Rear-wheel-drive balance with turbo torque", "Large central touchscreen and digital cluster", "Refined, quiet cabin for long drives"],
+      hero: hero("c300"),
+      gallery: [img("c300-1"), img("c300-2"), img("c300-3"), img("c300-4"), img("c300-5")]
     },
     {
       id: "polestar2", year: 2024, make: "Polestar", model: "2 Performance", short: "Polestar 2",
@@ -85,7 +94,7 @@
 
   window.ALA_POLICIES = [
     { h: "Who can book", items: [
-      "Drivers 21+ with a valid license held at least 2 years. The C43 requires 25+.",
+      "Drivers 21+ with a valid license held at least 2 years.",
       "Photos of your license (front and back) and proof of full-coverage auto insurance that extends to rental or borrowed vehicles.",
       "Every driver signs the rental agreement before the keys are handed over." ] },
     { h: "Deposit & payment", items: [
