@@ -20,7 +20,7 @@
       specs: [["Engine", "2.0L turbo I4, electric turbocharger"], ["Drive", "AWD (4MATIC)"], ["Gearbox", "9-speed MCT"], ["Seats", "5"]],
       highlights: ["Electric exhaust-gas turbo for instant response", "64-color ambient lighting", "AMG sport seats with red belts"],
       hero: hero("c43"),
-      gallery: [img("c43-9"), img("c43-12"), img("c43-7"), img("c43-10"), img("c43-11")]
+      gallery: [img("c43-9"), img("c43-21"), img("c43-22"), img("c43-23"), img("c43-24"), img("c43-25"), img("c43-26"), img("c43-27"), img("c43-28"), img("c43-29")]
     },
     {
       id: "c300", year: 2026, make: "Mercedes-Benz", model: "C 300", short: "C300",
