@@ -1,7 +1,7 @@
 /* Adams Lux Auto — fleet, add-ons, delivery spots and policies. */
 (function () {
-  const img = (f) => ({ src: "assets/img/c/" + f + ".webp", full: "assets/img/" + f + ".webp", pos: "50% 50%" });
-  const hero = (id) => ({ src: "assets/img/h/" + id + ".webp", pos: "50% 50%" });
+  const img = (f) => ({ src: "/assets/img/c/" + f + ".webp", full: "/assets/img/" + f + ".webp", pos: "50% 50%" });
+  const hero = (id) => ({ src: "/assets/img/h/" + id + ".webp", pos: "50% 50%" });
 
   window.ALA_FLEET = [
     {

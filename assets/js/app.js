@@ -72,6 +72,7 @@
     const raw = location.hash.replace(/^#\/?/, "");
     // "#reviews?r=5&car=glb35&name=..." comes from the trip-complete email: prefill the review form.
     if (/^reviews\?/.test(raw)) return ["reviews", new URLSearchParams(raw.slice(8))];
+    if (!raw) { const pm = location.pathname.match(/^\/car\/([\w-]+)\/?$/); if (pm && carById(pm[1])) return ["car", pm[1]]; }
     const h = decodeURIComponent(raw) || "home";
     let m;
     if ((m = h.match(/^car-([\w-]+)$/)) && carById(m[1])) return ["car", m[1]];
@@ -94,7 +95,7 @@
   function gaPageView() { ga("page_view", { page_title: document.title, page_location: location.href, page_path: location.pathname + location.hash }); }
   let lastTracked = null;
   function trackPage(name, arg) {
-    const key = location.hash || "#home"; if (key === lastTracked) return;
+    const key = name + ":" + (typeof arg === "string" ? arg : ""); if (key === lastTracked) return;
     if (lastTracked !== null) track("PageView");
     lastTracked = key;
     setTimeout(gaPageView, 0); // after the page title updates
@@ -114,6 +115,17 @@
     $$("#nav a[aria-current]").forEach((a) => a.setAttribute("aria-current", "page"));
     view.classList.remove("enter"); void view.offsetWidth; view.classList.add("enter");
     reveal();
+    syncUrl(name, arg);
+  }
+  // Car pages live at /car/<id>/ as real pages with their own link preview, so put that URL in the
+  // address bar instead of #car-<id>: a link copied from there then previews the right car.
+  let lastKey = null;
+  function syncUrl(name, arg) {
+    try {
+      if (name === "car" && typeof arg === "string") history.replaceState(null, "", "/car/" + arg + "/");
+      else if (location.pathname !== "/") history.replaceState(null, "", "/" + location.hash);
+    } catch (e) { /* ignore */ }
+    lastKey = location.pathname + location.hash;
   }
   function route() {
     if (firstRender || reduce) { firstRender = false; render(); return; }
@@ -127,7 +139,9 @@
       setTimeout(() => { w.className = ""; routing = false; }, 700);
     }, 620);
   }
-  window.addEventListener("hashchange", route);
+  function onNav() { if (location.pathname + location.hash === lastKey) return; route(); }
+  window.addEventListener("hashchange", onNav);
+  window.addEventListener("popstate", onNav);
 
   function reveal() {
     if (reduce || !("IntersectionObserver" in window)) return;
@@ -221,7 +235,7 @@
 
       <section class="section" style="padding-top:0"><div class="wrap">
         <div class="mosaic rv">
-          ${[["glb-37", "tall"], ["bmw-4", ""], ["c43-21", "wide"], ["ps-15", ""], ["ps-13", ""], ["glb-28", "wide"], ["eqb-33", ""], ["fob-41", ""], ["c43-22", "wide"]].map(([f, cls]) => `<figure class="${cls}"><img src="assets/img/${f}.webp" alt="" loading="lazy" decoding="async"></figure>`).join("")}
+          ${[["glb-37", "tall"], ["bmw-4", ""], ["c43-21", "wide"], ["ps-15", ""], ["ps-13", ""], ["glb-28", "wide"], ["eqb-33", ""], ["fob-41", ""], ["c43-22", "wide"]].map(([f, cls]) => `<figure class="${cls}"><img src="/assets/img/${f}.webp" alt="" loading="lazy" decoding="async"></figure>`).join("")}
         </div>
       </div></section>
 
