@@ -38,7 +38,7 @@
     <div><a class="brand" href="#home" style="margin-bottom:.8rem">${brandHTML()}</a><p>Private luxury and AMG rentals across the ${esc(C.serviceArea)}. Owner-operated, delivered to your door.</p></div>
     <div><h4>Explore</h4><a href="#fleet">Fleet</a><a href="#delivery">Delivery spots</a><a href="#policies">Policies & FAQ</a><a href="#agreement">Sign the rental agreement</a><a href="#checkin">Pickup & return check-in</a></div>
     <div><h4>Contact</h4>${C.phone ? `<a href="${telLink}">${esc(C.phoneDisplay)}</a>` : ""}<a href="mailto:${esc(C.email)}">${esc(C.email)}</a><a href="#contact">Send a message</a><a href="/privacy/">Privacy policy</a>${C.instagram ? `<a href="${esc(C.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ""}</div>
-    <div><h4>Good to know</h4><p>All cars: ${money(C.deposit)} refundable deposit. ${C.includedMilesPerDay} mi/day included. Your own full-coverage insurance required.</p><p style="margin-top:.8rem">© ${new Date().getFullYear()} ${esc(C.business)}</p></div>`;
+    <div><h4>Good to know</h4><p>All cars: ${money(C.deposit)} refundable deposit. 100–150 mi/day included depending on the car. Your own full-coverage insurance required.</p><p style="margin-top:.8rem">© ${new Date().getFullYear()} ${esc(C.business)}</p></div>`;
 
   const menuBtn = $("#menuBtn");
   menuBtn.addEventListener("click", () => { const open = document.body.classList.toggle("menu"); menuBtn.setAttribute("aria-expanded", String(open)); });
@@ -310,7 +310,7 @@
     const filters = [["all", "All cars"], ["amg", "AMG"], ["suv", "SUVs"], ["sedan", "Sedans"], ["electric", "Electric & hybrid"]];
     view.innerHTML = `
       <section class="wrap page-top"><span class="eyebrow">The fleet</span><h1>Choose your car</h1>
-        <p class="lede">All prices are per 24-hour day with ${C.includedMilesPerDay} miles included. Every car takes a ${money(C.deposit)} refundable deposit. Book 7+ days for 12% off.</p></section>
+        <p class="lede">All prices are per 24-hour day, with 100 to 150 miles included depending on the car. Every car takes a ${money(C.deposit)} refundable deposit. Book 7+ days for 12% off.</p></section>
       <section class="wrap" style="padding-bottom:4rem">
         <div class="filters" role="group" aria-label="Filter cars" style="margin-bottom:1.2rem">${filters.map(([k, l], i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>
         <div class="fleet" id="fleetGrid">${FLEET.map(card).join("")}</div>
@@ -350,7 +350,7 @@
           <div class="price"><span class="gauge">${money(car.price)}</span><span class="mute">/ day</span></div>
           <div class="facts">
             <div class="fact"><b>${money(C.deposit)}</b><span>Refundable deposit</span></div>
-            <div class="fact"><b>${C.includedMilesPerDay} mi</b><span>Included per day</span></div>
+            <div class="fact"><b>${car.miles} mi</b><span>Included per day</span></div>
             <div class="fact"><b>${car.minAge}+</b><span>Driver age</span></div>
           </div>
           <dl class="kv">${car.specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
@@ -711,13 +711,13 @@
       <div class="grid2">${field("bk-sd", "Pickup date", inp("bk-sd", "date", `value="${st.sd}" min="${dstr(new Date())}"`))}${field("bk-st", "Pickup time", timeSelect("bk-st", st.st))}</div>
       <div class="grid2">${field("bk-ed", "Return date", inp("bk-ed", "date", `value="${st.ed}" min="${dstr(new Date())}"`))}${field("bk-et", "Return time", timeSelect("bk-et", st.et))}</div>
       <div class="notice" id="daysNote"></div>
-      ${field("bk-promo", "Promo code (optional)", inp("bk-promo", "text", `value="${esc(st.promo)}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. BLACKFRIDAY20" style="text-transform:uppercase"`))}
+      ${field("bk-promo", "Promo code (optional)", inp("bk-promo", "text", `value="${esc(st.promo)}" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase"`))}
       <div class="notice" id="promoNote" hidden></div></div>`;
   }
   function bindDates(st) {
     const upd = () => { st.sd = $("#bk-sd").value; st.st = $("#bk-st").value; st.ed = $("#bk-ed").value; st.et = $("#bk-et").value;
       const q = quote(st); const n = $("#daysNote");
-      n.innerHTML = q.days ? `<b class="gauge">${q.days} day${q.days > 1 ? "s" : ""}</b> · ${C.includedMilesPerDay * q.days} miles included${q.discPct ? ` · <span style="color:var(--go)">${esc(q.discLabel)} applied</span>` : ` · Book 7+ days for 12% off`}` : "Pick a return time after pickup."; };
+      n.innerHTML = q.days ? `<b class="gauge">${q.days} day${q.days > 1 ? "s" : ""}</b> · ${st.car.miles * q.days} miles included${q.discPct ? ` · <span style="color:var(--go)">${esc(q.discLabel)} applied</span>` : ` · Book 7+ days for 12% off`}` : "Pick a return time after pickup."; };
     ["bk-sd", "bk-st", "bk-ed", "bk-et"].forEach((i) => $("#" + i).addEventListener("change", upd)); upd();
     const pn = $("#promoNote"), pupd = () => { st.promo = $("#bk-promo").value.trim().toUpperCase(); const pr = findPromo(st.promo), q = quote(st);
       if (!st.promo) { pn.hidden = true; return; } pn.hidden = false;
@@ -833,7 +833,7 @@
         <div class="total"><span>Trip total</span><span>${money(q.total)}</span></div>
         <div class="dep"><span>Refundable deposit (held)</span><span>${money(q.deposit)}</span></div>
       </div>
-      <p class="mute" style="font-size:.8rem">${C.includedMilesPerDay} mi/day included, then $${C.overageRate.toFixed(2)}/mi. Taxes or fees, if any, are shown on your payment link.</p>`;
+      <p class="mute" style="font-size:.8rem">${car.miles} mi/day included, then $${C.overageRate.toFixed(2)}/mi. Taxes or fees, if any, are shown on your payment link.</p>`;
   }
   function renderReview(st) {
     const q = quote(st), d = st.driver;

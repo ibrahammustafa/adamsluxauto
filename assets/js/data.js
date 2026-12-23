@@ -6,7 +6,7 @@
   window.ALA_FLEET = [
     {
       id: "glb35", year: 2025, make: "Mercedes-AMG", model: "GLB 35 4MATIC", short: "GLB 35",
-      tag: "AMG SUV", price: 220, drive: "AWD", type: "SUV", fuel: "gas", minAge: 21,
+      tag: "AMG SUV", price: 220, drive: "AWD", type: "SUV", fuel: "gas", minAge: 21, miles: 100,
       tagline: "AMG power in a roomy SUV. Light-up AMG sills and Affalterbach puddle lamps.",
       specs: [["Engine", "2.0L turbo I4"], ["Drive", "AWD (4MATIC)"], ["Gearbox", "8-speed auto"], ["Body", "Compact SUV"]],
       highlights: ["AMG Performance wheel with drive-mode dials", "Illuminated AMG door sills and projector lamps", "Space for luggage and the crew"],
@@ -15,7 +15,7 @@
     },
     {
       id: "c43", year: 2026, make: "Mercedes-AMG", model: "C 43 AMG 4MATIC", short: "C43",
-      tag: "Newest in the fleet", price: 300, drive: "AWD", type: "Sedan", fuel: "gas", minAge: 21,
+      tag: "Newest in the fleet", price: 300, drive: "AWD", type: "Sedan", fuel: "gas", minAge: 21, miles: 100,
       tagline: "F1-derived electric turbo, 4MATIC grip and a cabin that glows.",
       specs: [["Engine", "2.0L turbo I4, electric turbocharger"], ["Drive", "AWD (4MATIC)"], ["Gearbox", "9-speed MCT"], ["Seats", "5"]],
       highlights: ["Electric exhaust-gas turbo for instant response", "64-color ambient lighting", "AMG sport seats with red belts"],
@@ -24,7 +24,7 @@
     },
     {
       id: "c300", year: 2026, make: "Mercedes-Benz", model: "C 300", short: "C300",
-      tag: "New · Rear-wheel drive", price: 200, drive: "RWD", type: "Sedan", fuel: "gas", minAge: 21,
+      tag: "New · Rear-wheel drive", price: 200, drive: "RWD", type: "Sedan", fuel: "gas", minAge: 21, miles: 150,
       tagline: "The 2026 C-Class: turbocharged, quiet and finished in a screen-lit cabin.",
       specs: [["Engine", "2.0L turbo I4 with mild-hybrid assist"], ["Drive", "RWD"], ["Gearbox", "9-speed automatic"], ["Seats", "5"]],
       highlights: ["Rear-wheel-drive balance with turbo torque", "Large central touchscreen and digital cluster", "Refined, quiet cabin for long drives"],
@@ -33,7 +33,7 @@
     },
     {
       id: "polestar2", year: 2024, make: "Polestar", model: "2 Performance", short: "Polestar 2",
-      tag: "Electric · Performance pack", price: 250, drive: "AWD", type: "Sedan", fuel: "ev", minAge: 21,
+      tag: "Electric · Performance pack", price: 250, drive: "AWD", type: "Sedan", fuel: "ev", minAge: 21, miles: 150,
       tagline: "Dual-motor EV with Swedish gold brakes and Google built in.",
       specs: [["Power", "Dual-motor electric"], ["Drive", "AWD"], ["Package", "Performance"], ["Seats", "5"]],
       highlights: ["Gold Brembo calipers and Performance tuning", "Google Maps and Assistant built in", "Silent, instant AWD acceleration"],
@@ -42,7 +42,7 @@
     },
     {
       id: "eqb300", year: 2024, make: "Mercedes-Benz", model: "EQB 300 4MATIC", short: "EQB 300",
-      tag: "Electric SUV", price: 220, drive: "AWD", type: "SUV", fuel: "ev", minAge: 21,
+      tag: "Electric SUV", price: 220, drive: "AWD", type: "SUV", fuel: "ev", minAge: 21, miles: 150,
       tagline: "All-electric Mercedes SUV with the full-width light bar and AMG Line styling.",
       specs: [["Power", "Dual-motor electric"], ["Drive", "AWD (4MATIC)"], ["Body", "Compact SUV"], ["Charging", "DC fast charge"]],
       highlights: ["Full-width front and rear light bars", "Quiet, smooth EV cruising", "Ambient lighting and AMG Line interior"],
@@ -51,7 +51,7 @@
     },
     {
       id: "330e", year: 2022, make: "BMW", model: "330e xDrive", short: "330e",
-      tag: "Plug-in hybrid", price: 175, drive: "AWD", type: "Sedan", fuel: "phev", minAge: 21,
+      tag: "Plug-in hybrid", price: 175, drive: "AWD", type: "Sedan", fuel: "phev", minAge: 21, miles: 150,
       tagline: "Sport sedan with electric-only commuting and xDrive all-wheel drive.",
       specs: [["Powertrain", "2.0L turbo + electric motor"], ["Drive", "AWD (xDrive)"], ["Gearbox", "8-speed auto"], ["Seats", "5"]],
       highlights: ["Electric mode for quiet city driving", "XtraBoost overboost on demand", "Best value in the fleet"],
@@ -102,7 +102,7 @@
       "It's released within 3 business days after the post-trip inspection, minus any tolls, fuel, mileage overage, tickets or damage.",
       "We confirm availability first, then send a secure payment link. Nothing is charged when you submit a request." ] },
     { h: "Mileage, fuel & tolls", items: [
-      "200 miles per day included. Extra miles are $0.75 each, or add a mile pack or unlimited miles.",
+      "100 to 150 miles per day are included depending on the car: 150 for the C 300, Polestar 2, EQB 300 and 330e, 100 for the AMG C 43 and GLB 35. Extra miles are $0.75 each, or add a mile pack or unlimited miles.",
       "Return with the same fuel or charge level, or add prepaid refuel / recharge.",
       "Bridge and express-lane tolls are billed after the trip at cost plus a $5 processing fee, unless you add prepaid tolls." ] },
     { h: "Care of the car", items: [
